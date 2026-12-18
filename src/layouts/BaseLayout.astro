@@ -1,0 +1,143 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  ogImage?: string;
+  extraJsonLd?: Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  path = '/',
+  ogImage = '/og-image.png',
+  extraJsonLd = [],
+} = Astro.props;
+
+const siteUrl = 'https://textpulse.app';
+const canonical = new URL(path, siteUrl).toString();
+const ogAbsolute = new URL(ogImage, siteUrl).toString();
+
+const orgPersonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'TextPulse',
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/icon-512.png`,
+      founder: { '@type': 'Person', name: 'Ayan', jobTitle: 'Founder & Developer' },
+      email: 'ayan.careers.123@gmail.com',
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#ayan`,
+      name: 'Ayan',
+      jobTitle: 'Founder & Developer',
+      url: `${siteUrl}/about`,
+      image: `${siteUrl}/images/founder-ayan.webp`,
+      email: 'ayan.careers.123@gmail.com',
+      worksFor: { '@id': `${siteUrl}/#organization` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: 'TextPulse',
+      url: `${siteUrl}/`,
+      inLanguage: 'en',
+      publisher: { '@id': `${siteUrl}/#organization` },
+    },
+  ],
+};
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#FAF7F0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TextPulse" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogAbsolute} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogAbsolute} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgPersonLd)} />
+    {extraJsonLd.map((ld) => (
+      <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    ))}
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="border-b" style="border-color: var(--border); background: var(--surface);">
+      <div class="mx-auto w-full max-w-6xl px-4 py-2 flex items-center justify-between gap-2 flex-nowrap">
+        <a href="/" class="flex items-center gap-2 min-h-[44px] shrink-0" aria-label="TextPulse home">
+          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect width="64" height="64" rx="14" fill="#9A3412"></rect>
+            <polyline points="8,34 20,34 26,20 34,46 40,34 56,34" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          </svg>
+          <span class="font-display font-bold text-lg leading-none">TextPulse</span>
+        </a>
+        <nav aria-label="Primary" class="flex items-center gap-0.5 min-w-0">
+          <a href="/" class="flex items-center min-h-[44px] px-2 py-2 rounded-lg font-semibold text-sm sm:text-[15px] sm:px-3 whitespace-nowrap">
+            <span class="sm:hidden">Counter</span><span class="hidden sm:inline">Word counter</span>
+          </a>
+          <a href="/case-converter" class="flex items-center min-h-[44px] px-2 py-2 rounded-lg font-semibold text-sm sm:text-[15px] sm:px-3 whitespace-nowrap">
+            <span class="sm:hidden">Case</span><span class="hidden sm:inline">Case converter</span>
+          </a>
+          <a href="/slug-generator" class="flex items-center min-h-[44px] px-2 py-2 rounded-lg font-semibold text-sm sm:text-[15px] sm:px-3 whitespace-nowrap">
+            <span class="sm:hidden">Slug</span><span class="hidden sm:inline">Slug generator</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full mx-auto max-w-6xl px-4 py-6 sm:py-10">
+      <slot />
+    </main>
+
+    <footer class="border-t mt-4" style="border-color: var(--border); background: var(--surface);">
+      <div class="mx-auto w-full max-w-6xl px-4 py-8">
+        <div class="flex flex-wrap gap-x-8 gap-y-4 justify-between">
+          <div class="min-w-0">
+            <p class="font-display font-bold text-lg">TextPulse</p>
+            <p class="tp-muted text-sm mt-1 max-w-sm">
+              Word counts, case fixes and URL slugs — computed in your browser tab, never uploaded.
+            </p>
+          </div>
+          <nav aria-label="Footer" class="grid grid-cols-2 gap-x-2 gap-y-1 w-full sm:w-auto sm:flex sm:flex-wrap">
+            <a href="/" class="flex items-center min-h-[44px] px-2 font-semibold text-[15px]">Word counter</a>
+            <a href="/case-converter" class="flex items-center min-h-[44px] px-2 font-semibold text-[15px]">Case converter</a>
+            <a href="/slug-generator" class="flex items-center min-h-[44px] px-2 font-semibold text-[15px]">Slug generator</a>
+            <a href="/about" class="flex items-center min-h-[44px] px-2 font-semibold text-[15px]">About</a>
+            <a href="/contact" class="flex items-center min-h-[44px] px-2 font-semibold text-[15px]">Contact</a>
+            <a href="/privacy" class="flex items-center min-h-[44px] px-2 font-semibold text-[15px]">Privacy</a>
+            <a href="/terms" class="flex items-center min-h-[44px] px-2 font-semibold text-[15px]">Terms</a>
+          </nav>
+        </div>
+        <div class="border-t mt-6 pt-4 flex flex-wrap gap-3 justify-between text-sm tp-muted" style="border-color: var(--border);">
+          <p>© {year} TextPulse. Built by Ayan — Founder &amp; Developer.</p>
+          <p>Your text stays on your device.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

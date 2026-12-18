@@ -1,0 +1,85 @@
+{
+  "projectName": "TextPulse",
+  "tagline": "Live word, character and reading-time counts that never leave your browser.",
+  "defaults": {
+    "themeMode": "light",
+    "corners": "soft",
+    "languages": [
+      "en"
+    ],
+    "engine": "static",
+    "pwa": true
+  },
+  "directions": [
+    {
+      "id": "A",
+      "name": "Paper & Ink Editorial",
+      "vibe": "A warm paper writing desk with serif headlines and one ember accent, built for writers and students who read long drafts on their phones.",
+      "heroHeadline": "Count words as you type.",
+      "heroSub": "Paste or write \u2014 counts update live, and your text never leaves this browser tab.",
+      "ctaText": "Paste your text",
+      "displayFont": "Source Serif 4",
+      "bodyFont": "Libre Franklin",
+      "fontsourcePackages": [
+        "@fontsource/source-serif-4",
+        "@fontsource/libre-franklin"
+      ],
+      "colors": {
+        "bg": "#FAF7F0",
+        "surface": "#FFFFFF",
+        "ink": "#1C1917",
+        "muted": "#57534E",
+        "accent": "#9A3412",
+        "accentInk": "#FFFFFF",
+        "border": "#E7DDD0"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Terminal Editor",
+      "vibe": "A dark editor pane with a mono status line for developers who want counts, case fixes and slugs without leaving the keyboard.",
+      "heroHeadline": "Word count, without leaving the keyboard.",
+      "heroSub": "Live counts plus case and slug tools in a dark editor \u2014 everything runs locally.",
+      "ctaText": "Open the editor",
+      "displayFont": "Space Grotesk",
+      "bodyFont": "Inter",
+      "fontsourcePackages": [
+        "@fontsource/space-grotesk",
+        "@fontsource/inter",
+        "@fontsource/ibm-plex-mono"
+      ],
+      "colors": {
+        "bg": "#111312",
+        "surface": "#1B1E1C",
+        "ink": "#F2F5F0",
+        "muted": "#A9B3A8",
+        "accent": "#B7E04A",
+        "accentInk": "#142005",
+        "border": "#2E332F"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Print Poster",
+      "vibe": "Oversized Archivo type on cream with black and signal red, so the count reads like a billboard even at arm's length on a phone.",
+      "heroHeadline": "Big counter. No clutter.",
+      "heroSub": "Words, characters, sentences and reading time \u2014 live as you type, saved on your device.",
+      "ctaText": "Count my words",
+      "displayFont": "Archivo",
+      "bodyFont": "Inter",
+      "fontsourcePackages": [
+        "@fontsource/archivo",
+        "@fontsource/inter"
+      ],
+      "colors": {
+        "bg": "#FFF8EC",
+        "surface": "#FFFFFF",
+        "ink": "#161310",
+        "muted": "#5C4A3A",
+        "accent": "#B42318",
+        "accentInk": "#FFFFFF",
+        "border": "#EADFC8"
+      }
+    }
+  ]
+}

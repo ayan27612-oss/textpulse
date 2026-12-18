@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Analyzer from '../components/Analyzer';
+import ErrorBoundary from '../components/ErrorBoundary';
+
+const faqs = [
+  {
+    q: 'Is my text uploaded to a server?',
+    a: 'No. TextPulse runs entirely in your browser tab. Your draft autosaves to this device only (localStorage), so you can close the tab and come back to it on the same phone or laptop. Clear your browser storage and the saved draft is gone. Nothing is sent to us — we could not read your essay even if we wanted to.',
+  },
+  {
+    q: 'How does TextPulse count words?',
+    a: 'A word is a run of letters or numbers, optionally joined by a hyphen or apostrophe. "State-of-the-art" counts as one word and "don\'t" counts as one word. Punctuation standing alone, like a dash by itself, is not a word. That matches how most editors and assignment briefs treat text.',
+  },
+  {
+    q: 'How is reading time worked out?',
+    a: 'Reading time is your word count divided by a reading speed, times sixty. TextPulse defaults to 200 words per minute, a typical adult silent-reading pace, and you can change it in the box under the stats if you read faster or slower. Speaking time uses 130 words per minute, a comfortable presentation pace.',
+  },
+  {
+    q: 'What counts as a sentence?',
+    a: 'TextPulse splits your text at full stops, question marks and exclamation marks followed by a space or the end of the text. Abbreviations like "e.g." can fool any simple counter, including this one. If your average sentence length looks odd, the sentence flow strip under the stats usually shows you why.',
+  },
+  {
+    q: 'Does TextPulse work offline?',
+    a: 'Yes, once the page has loaded. There are no server calls while you type, so airplane mode, a train tunnel or hotel Wi-Fi that wants payment first will not stop the counter. Load the page once, then write.',
+  },
+  {
+    q: 'Can I turn a headline into a URL slug here?',
+    a: 'Yes — open the slug generator, paste the headline, and you get a clean lowercase slug with accents stripped and hyphens tidied. The case converter sits next door if you need Title Case, camelCase or snake_case instead. Both tools work the same local way.',
+  },
+];
+
+const webAppLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'TextPulse Word Counter',
+  url: 'https://textpulse.app/',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@id': 'https://textpulse.app/#organization' },
+  featureList: [
+    'Live word and character counts',
+    'Reading time and speaking time',
+    'Sentence, paragraph and line counts',
+    'Sentence flow visualisation',
+    'Runs 100% locally in the browser',
+  ],
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Word counter', item: 'https://textpulse.app/' },
+  ],
+};
+---
+
+<BaseLayout
+  title="Word Counter — Live Words, Characters & Reading Time | TextPulse"
+  description="Paste or type and watch words, characters, sentences and reading time update live. 100% local-first: your text never leaves the browser. Free, no sign-in, no ads."
+  path="/"
+  extraJsonLd={[webAppLd, faqLd, breadcrumbLd]}
+>
+  <div class="max-w-4xl mx-auto">
+    <p class="font-semibold text-sm tracking-wide" style="color: var(--accent);">
+      WORD COUNTER · PRIVATE BY DESIGN
+    </p>
+    <h1 class="font-display font-bold text-4xl sm:text-5xl leading-tight mt-2">Count words as you type.</h1>
+    <p class="tp-muted text-lg mt-3 leading-relaxed">
+      Paste or write — counts update live. Your text never leaves this tab.
+    </p>
+  </div>
+
+  <div class="mt-6 max-w-4xl mx-auto">
+    <ErrorBoundary client:load>
+      <Analyzer client:load />
+    </ErrorBoundary>
+  </div>
+
+  <p class="mt-4 text-sm tp-muted max-w-4xl mx-auto">
+    Need the text in a different shape? Try the
+    <a href="/case-converter" class="font-semibold underline underline-offset-2">case converter</a>
+    or turn a headline into a
+    <a href="/slug-generator" class="font-semibold underline underline-offset-2">clean URL slug</a>.
+  </p>
+
+  <section aria-labelledby="how-counts" class="mt-14 max-w-4xl mx-auto">
+    <h2 id="how-counts" class="font-display font-bold text-3xl">How the counts work</h2>
+    <div class="mt-4 space-y-4 text-base leading-relaxed">
+      <p>
+        Most word counters make you hunt through a dense toolbar for the one number you came for.
+        TextPulse puts the four numbers writers actually ask about — words, characters, sentences and
+        reading time — in the first row of tiles, updating with every keystroke. Everything else
+        (characters without spaces, paragraphs, lines, unique words, average sentence length, longest
+        sentence) sits in the second row, in the same card, no button press required.
+      </p>
+      <p>
+        Words follow the rule most teachers, editors and assignment briefs use: a run of letters or
+        numbers counts as one word, and a hyphen or apostrophe inside it does not split it.
+        “State-of-the-art” is one word, “don’t” is one word, and a dash standing on its own is not a
+        word at all. Characters are counted exactly as typed, including spaces, and the
+        no-spaces tile strips whitespace out so you can match a form field that counts that way.
+        Emoji count as typed characters rather than vanishing, which keeps the total honest when you
+        paste a draft full of them.
+      </p>
+      <p>
+        Sentences are found by splitting at full stops, question marks and exclamation marks. That
+        simple rule has one known weakness: abbreviations. “e.g.” in the middle of a sentence can
+        look like the end of one. If your average sentence length suddenly drops, check the sentence
+        flow strip — one very short bar in the middle of a paragraph usually names the culprit.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="reading-time" class="mt-12 max-w-4xl mx-auto">
+    <h2 id="reading-time" class="font-display font-bold text-3xl">Reading time, without the guesswork</h2>
+    <div class="mt-4 space-y-4 text-base leading-relaxed">
+      <p>
+        A 1,000-word article takes most adults about five minutes to read silently and a little under
+        eight minutes to say out loud. Those two numbers matter for different jobs: reading time tells
+        an editor how long a piece asks of a stranger, and speaking time tells a presenter whether
+        the talk fits the slot. TextPulse shows both, always, instead of hiding them inside a
+        “details” panel the way older counters do.
+      </p>
+      <p>
+        The defaults are 200 words per minute for reading and 130 for speaking. Neither is a law —
+        a dense technical page reads slower than a novel chapter, and a rehearsed talk runs faster
+        than a cold read. Change the reading speed in the counter and both tiles recalculate
+        instantly. Your speed is saved on this device only, next to your draft, and it never leaves
+        the browser either.
+      </p>
+      <div class="tp-card p-4 sm:p-5">
+        <h3 class="font-display font-bold text-xl">Quick reference at 200 words per minute</h3>
+        <ul class="mt-3 space-y-2 tp-num">
+          <li><strong>250 words</strong> — about 1¼ minutes (a short blog post, roughly one single-spaced page)</li>
+          <li><strong>500 words</strong> — about 2½ minutes (a standard school essay section)</li>
+          <li><strong>1,000 words</strong> — about 5 minutes (a typical magazine article)</li>
+          <li><strong>1,500 words</strong> — about 7½ minutes (many university assignment limits)</li>
+          <li><strong>5,000 words</strong> — about 25 minutes (a chapter, or a long feature)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sentence-flow" class="mt-12 max-w-4xl mx-auto">
+    <h2 id="sentence-flow" class="font-display font-bold text-3xl">Reading the sentence flow strip</h2>
+    <div class="mt-4 space-y-4 text-base leading-relaxed">
+      <p>
+        Under the statistics you will see one bar per sentence. Bar height is sentence length, and
+        colour is the band the sentence falls in: a single word for impact, 2–6 words for a short
+        functional punch, 7–15 for the standard rhythm most prose lives in, 16–25 for a complex
+        sentence carrying two linked ideas, 26–39 for a long sentence that asks the reader to hold
+        on, and 40 or more for the run-ons that usually need splitting.
+      </p>
+      <p>
+        A page that is all tall bars feels breathless even when every sentence is grammatically
+        fine. A page of identical mid-height bars feels numb. The strip makes rhythm visible before
+        a reader has to feel it, which is exactly the moment a writer can still fix it cheaply:
+        break one long sentence, or join two fragments, and watch the shape of the page change.
+      </p>
+      <p>
+        The strip is a picture of your own text, computed in the same tab. It never leaves the
+        device, and it updates as you type for the same reason the numbers do: you should not have
+        to press a button to learn something about a draft you are still writing.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="private-by-design" class="mt-12 max-w-4xl mx-auto">
+    <h2 id="private-by-design" class="font-display font-bold text-3xl">Private by design, fast by default</h2>
+    <div class="mt-4 space-y-4 text-base leading-relaxed">
+      <p>
+        Older online counters send your text to a server, set session cookies, and surround the
+        editor with ads and sign-in prompts. TextPulse does the opposite on every count. There is no
+        account to create and nothing to upload: counting, converting and slugging all happen in
+        JavaScript on your own device, so the answer arrives as fast as you can type and your draft
+        stays yours. That also means the tools keep working on a plane, in a tunnel, or on a hotel
+        network that has not yet sold you its Wi-Fi.
+      </p>
+      <p>
+        The only thing TextPulse stores is a copy of your draft in this browser’s local storage, so
+        an accidental tab close does not eat an essay. Clearing the text in the tool, or clearing
+        this site’s storage in your browser settings, removes it. The full detail is in the
+        <a href="/privacy" class="font-semibold underline underline-offset-2">privacy policy</a>,
+        written for this site rather than copied from a template.
+      </p>
+      <p>
+        Speed is the other half of the same decision. Because there is no server round-trip between
+        a keystroke and its count, the numbers keep up with fast typing and with pasting a whole
+        manuscript chapter. The page itself loads one small bundle, caches well, and spends its
+        budget on the editor instead of ad scripts. If you write on a phone with one thumb, the
+        counter, copy and clear buttons are all at least 44 pixels tall and reachable without
+        precise tapping.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq" class="mt-12 max-w-4xl mx-auto">
+    <h2 id="faq" class="font-display font-bold text-3xl">Questions, answered plainly</h2>
+    <div class="mt-5 space-y-3">
+      {faqs.map((f) => (
+        <details class="tp-card px-4 py-3">
+          <summary class="font-semibold cursor-pointer min-h-[44px] flex items-center">{f.q}</summary>
+          <p class="tp-muted leading-relaxed mt-2 pb-2">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="keep-going" class="mt-12 max-w-4xl mx-auto tp-card p-5 sm:p-6">
+    <h2 id="keep-going" class="font-display font-bold text-2xl">Finished counting? Shape the text next.</h2>
+    <p class="tp-muted leading-relaxed mt-2">
+      Turn ALL CAPS shouting into calm sentences with the case converter, or turn the headline into a
+      tidy URL with the slug generator. Both tools run locally, both have one-tap copy buttons, and
+      both keep an undo if you change your mind.
+    </p>
+    <div class="flex flex-wrap gap-3 mt-4">
+      <a href="/case-converter" class="tp-btn tp-btn-accent">Open the case converter</a>
+      <a href="/slug-generator" class="tp-btn">Open the slug generator</a>
+    </div>
+  </section>
+</BaseLayout>

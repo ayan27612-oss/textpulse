@@ -1,0 +1,129 @@
+@import "@fontsource/source-serif-4/400.css";
+@import "@fontsource/source-serif-4/600.css";
+@import "@fontsource/source-serif-4/700.css";
+@import "@fontsource/libre-franklin/400.css";
+@import "@fontsource/libre-franklin/600.css";
+@import "@fontsource/libre-franklin/700.css";
+@import "@fontsource/libre-franklin/800.css";
+@import "tailwindcss";
+
+:root {
+  --bg: #faf7f0;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --accent: #9a3412;
+  --accent-ink: #ffffff;
+  --border: #e7ddd0;
+  --radius: 12px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+.tp-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.tp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.tp-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tp-btn:active {
+  transform: translateY(1px);
+}
+
+.tp-btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tp-btn-accent:hover {
+  color: var(--accent-ink);
+  filter: brightness(1.08);
+}
+
+.tp-btn-ghost {
+  background: transparent;
+}
+
+.tp-input,
+.tp-textarea,
+.tp-select {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  padding: 0.75rem 0.875rem;
+}
+
+.tp-textarea {
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.tp-input:focus-visible,
+.tp-textarea:focus-visible,
+.tp-select:focus-visible,
+.tp-btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tp-muted {
+  color: var(--muted);
+}
+
+.tp-card-title {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  margin-bottom: 0.25rem;
+}
+
+.tp-flow-band-0 { background: #b45309; }
+.tp-flow-band-1 { background: #9a3412; }
+.tp-flow-band-2 { background: #57534e; }
+.tp-flow-band-3 { background: #78716c; }
+.tp-flow-band-4 { background: #a8a29e; }
+.tp-flow-band-5 { background: #1c1917; }

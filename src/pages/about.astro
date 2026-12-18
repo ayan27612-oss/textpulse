@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Word counter', item: 'https://textpulse.app/' },
+    { '@type': 'ListItem', position: 2, name: 'About', item: 'https://textpulse.app/about' },
+  ],
+};
+---
+
+<BaseLayout
+  title="About TextPulse — Built by Ayan, Founder & Developer"
+  description="TextPulse is built by Ayan, an independent founder and developer. Learn why a fast, private, local-first word counter exists, and how to reach him."
+  path="/about"
+  extraJsonLd={[breadcrumbLd]}
+>
+  <article class="max-w-4xl mx-auto">
+    <p class="font-semibold text-sm tracking-wide" style="color: var(--accent);">ABOUT</p>
+    <h1 class="font-display font-bold text-4xl sm:text-5xl leading-tight mt-2">Built by Ayan.</h1>
+
+    <div class="grid sm:grid-cols-[240px_1fr] gap-6 mt-8 items-start">
+      <figure class="tp-card p-3 w-full max-w-[280px] mx-auto sm:mx-0">
+        <img
+          src="/images/founder-ayan.webp"
+          alt="Ayan, founder and developer of TextPulse"
+          width="200"
+          height="300"
+          class="w-full h-auto rounded-lg aspect-[4/5] object-cover object-[50%_18%]"
+          loading="eager"
+        />
+        <figcaption class="text-sm tp-muted mt-3 px-1 pb-1">
+          <span class="font-bold text-base" style="color: var(--ink);">Ayan</span><br />
+          Founder &amp; Developer
+        </figcaption>
+      </figure>
+
+      <div class="space-y-4 text-base leading-relaxed min-w-0">
+        <p>
+          I’m <strong>Ayan</strong>, an independent founder and developer who builds small, fast web
+          tools that respect the reader’s time and privacy. TextPulse started from a familiar
+          irritation: needing a simple word count on my phone, getting a page wrapped in ads, a
+          sign-in prompt and a toolbar from another decade, and still having to hunt for the reading
+          time inside a collapsed panel.
+        </p>
+        <p>
+          So I built the counter the way I wanted to use it. The textarea is the first thing on the
+          page. The counts update while you type. Reading time sits next to the word count where it
+          belongs. There is no account, no ad slot and no server waiting to receive your draft —
+          every calculation runs in your browser tab, and your text autosaves only on your own device.
+        </p>
+        <p>
+          The case converter and slug generator came from the same workflow rather than a feature
+          checklist: finish a draft, fix the headline’s casing, turn the headline into a tidy URL,
+          copy it into the CMS. Three small jobs that writers and developers repeat daily, each one
+          tap away, none of them asking you to hand your unpublished writing to a stranger’s server.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 space-y-4 text-base leading-relaxed">
+      <h2 class="font-display font-bold text-3xl">How I work</h2>
+      <p>
+        TextPulse is a static site: no database, no tracking scripts, no analytics dashboards watching
+        you write. That is not a limitation I apologise for — it is the design. A tool that never
+        receives your text cannot leak it, sell it, or lose it in a breach. The speed follows from
+        the same choice: there is no round-trip between your keystroke and its count, so the numbers
+        keep up with typing on a phone and still feel instant on a slow connection.
+      </p>
+      <p>
+        I keep the surface small on purpose. Every button on these pages earns its place by being
+        used often, works with a thumb at 375 pixels wide, and works with a keyboard alone. If a
+        feature needs a tutorial, a modal, or an account before it helps, it does not ship here.
+        Boring, fast and predictable is the compliment I am aiming for.
+      </p>
+
+      <h2 class="font-display font-bold text-3xl pt-4">Say hello</h2>
+      <p>
+        Found a counting edge case, want a case TextPulse does not offer yet, or just want to tell me
+        the sentence-flow strip saved a paragraph? Email me at
+        <span class="whitespace-nowrap font-semibold">ayan.careers.123@gmail.com</span>
+        — or use the
+        <a href="/contact" class="font-semibold underline underline-offset-2">contact page</a>,
+        which has a one-tap copy button for the same address. I read everything myself; there is no
+        support team between you and the person who wrote the counting rules.
+      </p>
+      <p>
+        Thank you for using a tool built by one person, on purpose, in the open. If TextPulse saves
+        you a redraft, it has done its job.
+      </p>
+      <p class="font-display font-bold text-xl pt-2">— Ayan<br />Founder &amp; Developer, TextPulse</p>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,21 @@
+{
+  "projectName": "TextPulse",
+  "tagline": "Count words as you type. Your text never leaves this browser tab.",
+  "heroHeadline": "Count words as you type.",
+  "badge": "100% local-first",
+  "domainDisplay": "textpulse.app",
+  "faviconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#9A3412\"/><polyline points=\"8,34 20,34 26,20 34,46 40,34 56,34\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+  "colors": {
+    "bg": "#FAF7F0",
+    "surface": "#FFFFFF",
+    "ink": "#1C1917",
+    "muted": "#57534E",
+    "accent": "#9A3412",
+    "accentInk": "#FFFFFF",
+    "border": "#E7DDD0"
+  },
+  "ogPages": [
+    { "slug": "case-converter", "title": "Case converter, in one tap.", "subtitle": "Sentence case, Title Case, camelCase and more — computed locally in your browser.", "badge": "Case converter" },
+    { "slug": "slug-generator", "title": "Turn headlines into clean URLs.", "subtitle": "Accents stripped, hyphens tidy, ready to paste into your CMS. 100% local.", "badge": "Slug generator" }
+  ]
+}

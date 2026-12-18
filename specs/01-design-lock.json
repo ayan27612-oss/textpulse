@@ -1,0 +1,30 @@
+{
+  "lockedAt": "2026-12-18T17:10:00.000Z",
+  "selectionMethod": "user-picked-A-in-chat",
+  "direction": {
+    "id": "A",
+    "name": "Paper & Ink Editorial",
+    "vibe": "A warm paper writing desk with serif headlines and one ember accent, built for writers and students who read long drafts on their phones.",
+    "heroHeadline": "Count words as you type.",
+    "heroSub": "Paste or write — counts update live, and your text never leaves this browser tab.",
+    "ctaText": "Paste your text",
+    "displayFont": "Source Serif 4",
+    "bodyFont": "Libre Franklin",
+    "fontsourcePackages": ["@fontsource/source-serif-4", "@fontsource/libre-franklin"],
+    "colors": {
+      "bg": "#FAF7F0",
+      "surface": "#FFFFFF",
+      "ink": "#1C1917",
+      "muted": "#57534E",
+      "accent": "#9A3412",
+      "accentInk": "#FFFFFF",
+      "border": "#E7DDD0"
+    }
+  },
+  "themeMode": "light",
+  "corners": "soft",
+  "languages": ["en"],
+  "engine": "static",
+  "pwa": true,
+  "userNote": "User selected Direction A (Paper & Ink Editorial) in chat. This file was corrected to match the actual build (light, PWA on) after a stale Control Deck payload (dark, pwa:false) was found on disk during the critic pass."
+}

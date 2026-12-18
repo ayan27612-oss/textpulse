@@ -1,0 +1,19 @@
+{
+  "projectName": "TextPulse",
+  "status": "ACTIVE",
+  "projectType": "tool-website",
+  "languages": ["en"],
+  "localFirst": true,
+  "engine": "static",
+  "themeMode": "light",
+  "pwa": true,
+  "competitorUrls": ["https://wordcounter.net"],
+  "primaryRoute": "/",
+  "tools": [
+    { "slug": "word-counter", "route": "/", "name": "Word & Character Counter" },
+    { "slug": "case-converter", "route": "/case-converter", "name": "Case Converter" },
+    { "slug": "slug-generator", "route": "/slug-generator", "name": "URL Slug Generator" }
+  ],
+  "routes": ["/", "/case-converter", "/slug-generator", "/about", "/contact", "/privacy", "/terms"],
+  "jsBudgetKB": 250
+}

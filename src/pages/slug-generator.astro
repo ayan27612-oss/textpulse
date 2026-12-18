@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SlugGenerator from '../components/SlugGenerator';
+import ErrorBoundary from '../components/ErrorBoundary';
+
+const faqs = [
+  {
+    q: 'What is a URL slug?',
+    a: 'A slug is the readable part at the end of a web address. In yoursite.com/blog/cafe-style-cold-brew-recipe, the slug is "cafe-style-cold-brew-recipe". It tells visitors and search engines what the page is about before they click, and it survives being pasted into chats and documents far better than a tangle of numbers.',
+  },
+  {
+    q: 'Hyphens or underscores in slugs?',
+    a: 'Hyphens. Google has said for years that hyphens are the best separator because they are read as word boundaries, while underscores can glue words together in a search engine\'s eyes. Choose underscores only when a system you must publish into demands them.',
+  },
+  {
+    q: 'How long should a slug be?',
+    a: 'Short enough to say out loud and remember, long enough to describe the page. Three to six meaningful words is a sweet spot for most articles. The generator defaults to an 80-character ceiling and trims back to a whole word, but deleting filler words by hand beats any automatic limit.',
+  },
+  {
+    q: 'What happens to accents and special characters?',
+    a: 'Accents are stripped to their base letters (é becomes e, ü becomes u), apostrophes vanish ("don\'t" becomes "dont"), ampersands become the word "and", and every other run of punctuation becomes a single separator. If a character carries meaning in your language, replace the slug word by hand afterwards.',
+  },
+  {
+    q: 'Is my headline text uploaded?',
+    a: 'No. Slugs are generated in your browser tab and your current headline autosaves only to this device. There is no server in the loop, so an unpublished product name or an embargoed headline stays exactly where you typed it.',
+  },
+];
+
+const webAppLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'TextPulse Slug Generator',
+  url: 'https://textpulse.app/slug-generator',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@id': 'https://textpulse.app/#organization' },
+  featureList: ['Accent stripping', 'Hyphen or underscore separators', 'Length limit with whole-word trimming', 'One-tap copy', 'Runs 100% locally in the browser'],
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Word counter', item: 'https://textpulse.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Slug generator', item: 'https://textpulse.app/slug-generator' },
+  ],
+};
+
+const examples = [
+  { title: 'How to Make Café-Style Cold Brew at Home!', slug: 'how-to-make-cafe-style-cold-brew-at-home' },
+  { title: '10 Tips for Better Sleep (Backed by Science)', slug: '10-tips-for-better-sleep-backed-by-science' },
+  { title: "Don't Panic: A Beginner's Guide to Sourdough", slug: 'dont-panic-a-beginners-guide-to-sourdough' },
+  { title: 'Tom & Jerry: The Complete Retrospective', slug: 'tom-and-jerry-the-complete-retrospective' },
+];
+---
+
+<BaseLayout
+  title="Slug Generator — Turn Headlines into Clean URLs | TextPulse"
+  description="Paste a headline and get a clean, lowercase URL slug: accents stripped, hyphens tidy, length trimmed to whole words. Free, private, 100% in your browser."
+  path="/slug-generator"
+  ogImage="/og/slug-generator.png"
+  extraJsonLd={[webAppLd, faqLd, breadcrumbLd]}
+>
+  <div class="max-w-4xl mx-auto">
+    <p class="font-semibold text-sm tracking-wide" style="color: var(--accent);">SLUG GENERATOR</p>
+    <h1 class="font-display font-bold text-4xl sm:text-5xl leading-tight mt-2">Turn headlines into clean URLs.</h1>
+    <p class="tp-muted text-lg mt-3 leading-relaxed">
+      Type the headline as you would publish it. TextPulse strips the accents, drops the
+      punctuation clutter and hands you a slug worth pasting into your CMS.
+    </p>
+  </div>
+
+  <div class="mt-6 max-w-4xl mx-auto">
+    <ErrorBoundary client:load>
+      <SlugGenerator client:load />
+    </ErrorBoundary>
+  </div>
+
+  <section aria-labelledby="good-slug" class="mt-14 max-w-4xl mx-auto">
+    <h2 id="good-slug" class="font-display font-bold text-3xl">What makes a slug good</h2>
+    <div class="mt-4 space-y-4 text-base leading-relaxed">
+      <p>
+        A slug is a promise. Before anyone clicks, the end of your address tells them what the page
+        holds and whether it is the page they wanted. Short, descriptive slugs — three to six real
+        words, lowercase, joined by hyphens — keep that promise. Long slugs that copy the headline
+        word for word usually waste the space on filler like “a-beginners-guide-to-completely” while
+        the actual topic, “sourdough”, trails off the end of a shared link.
+      </p>
+      <p>
+        Lowercase is not a fashion choice. Some servers treat URLs that differ only in case as
+        different pages, which means two versions of your article can exist side by side, splitting
+        the links that point at each. One casing, always lowercase, removes that failure entirely.
+        Hyphens beat underscores for the same reason: search systems read a hyphen as a word
+        boundary, so “cold-brew-recipe” is three searchable words where “cold_brew_recipe” can read
+        as one long token.
+      </p>
+      <p>
+        Numbers and dates belong in a slug only when they are part of the topic. “10-tips-for-better-sleep”
+        earns its number; growing a slug to “my-2026-guide-to-the-10-best-tips-for-...
+        absolutely-everything” does not. If the slug takes longer to read aloud than the headline,
+        start deleting words from the middle out. The generator trims to whole words at your length
+        limit, but the judgement about which words matter stays yours.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="rules" class="mt-12 max-w-4xl mx-auto">
+    <h2 id="rules" class="font-display font-bold text-3xl">The rules this generator applies</h2>
+    <div class="mt-4 space-y-4 text-base leading-relaxed">
+      <p>
+        First, accents come off. “Café” becomes “cafe” and “Über” becomes “uber”, because addresses
+        full of percent-encoded bytes are unreadable in an email and break in messy ways at the
+        borders between systems. Letters outside Latin scripts are dropped rather than mangled —
+        transliteration is a language problem, and a wrong transliteration is worse than a missing
+        word you can replace by hand.
+      </p>
+      <p>
+        Next, punctuation is tidied. Apostrophes disappear so “don’t” becomes “dont”, an ampersand
+        becomes the word “and”, and every remaining run of symbols and spaces collapses into a
+        single separator. Leading and trailing separators are trimmed, duplicate separators are
+        merged, and the result is all lowercase. If your length limit bites, the slug is cut back
+        to the last whole word inside the limit instead of ending mid-word.
+      </p>
+      <div class="tp-card p-4 sm:p-5">
+        <h3 class="font-display font-bold text-xl">Headline in, slug out</h3>
+        <dl class="mt-3 space-y-3">
+          {examples.map((ex) => (
+            <div>
+              <dt class="font-semibold">{ex.title}</dt>
+              <dd class="font-mono text-sm tp-num mt-0.5" style="color: var(--accent);">{ex.slug}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <p>
+        One warning that matters more than any rule above: a published slug is a commitment. Changing
+        it later breaks every link, bookmark and search result that points at the old address unless
+        you set up a redirect. So slug carefully at publish time, check the output once with your
+        eyes, and then leave the address alone — even if you retitle the article itself.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq" class="mt-12 max-w-4xl mx-auto">
+    <h2 id="faq" class="font-display font-bold text-3xl">Slug questions, answered</h2>
+    <div class="mt-5 space-y-3">
+      {faqs.map((f) => (
+        <details class="tp-card px-4 py-3">
+          <summary class="font-semibold cursor-pointer min-h-[44px] flex items-center">{f.q}</summary>
+          <p class="tp-muted leading-relaxed mt-2 pb-2">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="next-tools" class="mt-12 max-w-4xl mx-auto tp-card p-5 sm:p-6">
+    <h2 id="next-tools" class="font-display font-bold text-2xl">Headline sorted? Check the article.</h2>
+    <p class="tp-muted leading-relaxed mt-2">
+      Run the draft through the word counter to check length and reading time, or fix its casing
+      in the case converter before it ships.
+    </p>
+    <div class="flex flex-wrap gap-3 mt-4">
+      <a href="/" class="tp-btn tp-btn-accent">Open the word counter</a>
+      <a href="/case-converter" class="tp-btn">Open the case converter</a>
+    </div>
+  </section>
+</BaseLayout>

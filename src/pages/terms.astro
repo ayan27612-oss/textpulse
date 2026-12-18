@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Word counter', item: 'https://textpulse.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Terms', item: 'https://textpulse.app/terms' },
+  ],
+};
+---
+
+<BaseLayout
+  title="Terms of Use — TextPulse"
+  description="TextPulse terms of use: a free, local-first word counter provided as-is. Includes the Limitation of Liability. Questions: ayan.careers.123@gmail.com."
+  path="/terms"
+  extraJsonLd={[breadcrumbLd]}
+>
+  <article class="max-w-4xl mx-auto">
+    <p class="font-semibold text-sm tracking-wide" style="color: var(--accent);">TERMS OF USE</p>
+    <h1 class="font-display font-bold text-4xl sm:text-5xl leading-tight mt-2">Terms, in plain words.</h1>
+    <p class="tp-muted mt-3">Last updated: 18 December 2026</p>
+
+    <div class="space-y-8 mt-8 text-base leading-relaxed">
+      <section>
+        <h2 class="font-display font-bold text-2xl">1. What TextPulse is</h2>
+        <p class="mt-2">
+          TextPulse is a free browser-based writing utility operated by Ayan, Founder &amp; Developer.
+          It counts words and characters, estimates reading and speaking time, converts letter casing
+          and generates URL slugs — all computed locally in your browser. By using this site you agree
+          to these terms. If you do not agree, please do not use the tools.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">2. Your text remains yours</h2>
+        <p class="mt-2">
+          Text you type or paste into TextPulse is processed on your own device and is not transmitted
+          to us. You retain all rights in your text. You are responsible for the content you work
+          with and for checking results before publishing, submitting or shipping anything — counts
+          are estimates produced by the rules described on the tool pages, and a count produced by a
+          simple rule can differ from the count a teacher, publisher or platform applies, particularly
+          around abbreviations, hyphenation and mixed scripts.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">3. Acceptable use</h2>
+        <p class="mt-2">
+          Use TextPulse for lawful purposes. Do not attempt to disrupt the site, probe its hosting, or
+          present TextPulse or its output in a way that falsely implies endorsement. Because the tools
+          run locally, ordinary use places no meaningful load on shared infrastructure; automated
+          scraping of the pages beyond normal browsing is not permitted.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">4. No warranty</h2>
+        <p class="mt-2">
+          TextPulse is provided “as is” and “as available”, without warranties of any kind, express
+          or implied, including accuracy of counts, fitness for a particular assignment or publication
+          limit, and uninterrupted availability. Drafts autosave to your browser’s local storage —
+          a convenience, not a backup guarantee. Keep copies of work that matters elsewhere.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">5. Limitation of Liability</h2>
+        <p class="mt-2">
+          To the maximum extent permitted by law, Ayan and TextPulse shall not be liable for any
+          indirect, incidental, special, consequential or punitive damages, or for any loss of data,
+          missed deadlines, rejected submissions or lost profits, arising from or related to the use
+          of, or inability to use, this site or its tools — including reliance on a word count,
+          reading-time estimate, case conversion or generated slug. In no event shall total liability
+          arising from these terms exceed the amount you paid for the service, which is zero, as
+          TextPulse is free to use.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">6. Changes and availability</h2>
+        <p class="mt-2">
+          These terms and the tools themselves may be updated as TextPulse evolves. The version posted
+          on this page is the version in force, and continued use after a change counts as acceptance.
+          Features may be added, adjusted or withdrawn; the local-first nature of the existing tools —
+          text processed in your browser — is a core property of the service and any move away from it
+          would be reflected here and in the privacy policy before taking effect.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">7. Contact</h2>
+        <p class="mt-2">
+          Questions about these terms go to <span class="whitespace-nowrap font-semibold">ayan.careers.123@gmail.com</span>,
+          answered personally by Ayan, Founder &amp; Developer. Administrative notes: governing
+          correspondence by email keeps the record simple for a one-person service, and most issues
+          are resolved faster that way than through any formal channel.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

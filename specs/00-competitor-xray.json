@@ -1,0 +1,41 @@
+{
+  "scannedAt": "2026-12-18T17:04:00.000Z",
+  "note": "Official xray.mjs run twice with CHROME_PATH=/root/.cache/ms-playwright/chromium-1260/chrome-linux-arm64/chrome: headless page.goto domcontentloaded timed out at 20000ms (ad-heavy page). Dossier enriched by direct fetch (curl, Mozilla UA) on 2026-12-18; raw HTML 133813 bytes.",
+  "competitors": [
+    {
+      "url": "https://wordcounter.net",
+      "status": "ok-via-direct-fetch",
+      "xrayHeadlessError": "page.goto: Timeout 20000ms exceeded waiting for domcontentloaded",
+      "title": "WordCounter - Count Words & Correct Writing",
+      "metaDescription": "Copy and paste your text into the online editor to count its words and characters, check keyword density, and correct writing mistakes. Bookmark it now, it’s free and easy.",
+      "h1Text": "0 words 0 characters",
+      "h1Font": "legacy system/bootstrap stack (no bespoke display font found in fetched CSS)",
+      "bodyFont": "Glyphicons Halflings / Bootstrap-era stack",
+      "bgPalette": ["#FFFFFF", "#D9EDF7", "#CEEFFF"],
+      "inkPalette": ["#202020", "#23527C", "#317AB9"],
+      "accentPalette": ["#428BCA", "#559CD9", "#64ADEB"],
+      "sectionCount": null,
+      "h2Headings": ["How to Detect Even the Most Difficult-to-Spot Writing Mistakes, Plagiarism & AI ...", "Details", "Flow Score", "Keyword Density", "Activities"],
+      "imgCount": null,
+      "schemas": [],
+      "htmlBytes": 133813,
+      "scriptTags": 14,
+      "cssLinks": ["/css/default.css", "/min/de539fe6f1036d064c1c07044671f8eabff2afcd.css", "cdnjs font-awesome 4.7.0", "open-iconic bootstrap"],
+      "ads": "Google AdSense (adsbygoogle) loaded on homepage; Grammarly upsell prompts",
+      "featuresObserved": [
+        "Live word/character count in H1-sized counter",
+        "Details panel: unique words, chars no spaces, sentences, longest/shortest/avg sentence, paragraphs, pages, lines, syllables, reading level, reading/speaking/handwriting time",
+        "Case menu: Sentence case, Title Case, UPPERCASE, lowercase (buried in toolbar)",
+        "Keyword density top-10, Flow Score sentence-length highlighting, goal/activity tracking",
+        "Find & replace, download .txt/.pdf, upload, print, thesauras/Grammarly prompts, sign-in"
+      ],
+      "uxFlawsToBeat": [
+        "H1 is just '0 words 0 characters' — no clear value headline, cramped legacy toolbar, tiny targets on mobile",
+        "Ads + Grammarly upsell + sign-in clutter above/below the editor; slow server-rendered page (5s+ TTFB observed, headless timeout)",
+        "Case conversion buried in a dense GO BASIC/OPTIONS toolbar; no slug generator at all",
+        "Keyword/flow panels push the actual textarea down; reading time hidden in Details list",
+        "No visible privacy/local-first promise: text appears sent to server (session cookies, CSRF)"
+      ]
+    }
+  ]
+}

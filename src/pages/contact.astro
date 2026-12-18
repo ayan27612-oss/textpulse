@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Word counter', item: 'https://textpulse.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://textpulse.app/contact' },
+  ],
+};
+---
+
+<BaseLayout
+  title="Contact TextPulse — Email Ayan"
+  description="Contact TextPulse by email at ayan.careers.123@gmail.com. Bug reports, counting questions and feature ideas — answered personally by Ayan, Founder & Developer."
+  path="/contact"
+  extraJsonLd={[breadcrumbLd]}
+>
+  <article class="max-w-4xl mx-auto">
+    <p class="font-semibold text-sm tracking-wide" style="color: var(--accent);">CONTACT</p>
+    <h1 class="font-display font-bold text-4xl sm:text-5xl leading-tight mt-2">Talk to a human.</h1>
+
+    <div class="space-y-4 text-base leading-relaxed mt-6">
+      <p>
+        TextPulse has no support queue, chatbot or ticket system — it is built and run by one person.
+        Email is therefore the whole support desk, and it works well: bug reports get read by the
+        developer who wrote the counting code, and feature requests land on the same desk.
+      </p>
+    </div>
+
+    <div class="tp-card p-5 sm:p-6 mt-6">
+      <h2 class="font-display font-bold text-2xl">Email</h2>
+      <p class="mt-3 text-base">
+        <a
+          href="mailto:ayan.careers.123@gmail.com"
+          class="font-bold underline underline-offset-2 whitespace-nowrap text-[clamp(0.95rem,4.5vw,1.125rem)]"
+        >
+          ayan.careers.123@gmail.com
+        </a>
+      </p>
+      <div class="flex flex-wrap gap-3 mt-4">
+        <a href="mailto:ayan.careers.123@gmail.com" class="tp-btn tp-btn-accent">Write an email</a>
+        <button type="button" id="copy-email-btn" class="tp-btn">Copy email address</button>
+      </div>
+      <p id="copy-email-status" class="text-sm font-semibold mt-3" role="status"></p>
+    </div>
+
+    <div class="mt-10 space-y-4 text-base leading-relaxed">
+      <h2 class="font-display font-bold text-3xl">What to include</h2>
+      <p>
+        <strong>Reporting a wrong count?</strong> Paste the exact text that produced the wrong number,
+        say what you expected and what TextPulse showed, and name your browser if you can. Counting
+        disagreements usually come down to a rule — hyphenated words, abbreviations, a stray emoji —
+        and the exact text is what lets me see which rule fired.
+      </p>
+      <p>
+        <strong>Asking for a new case or slug rule?</strong> Send a before-and-after example. “turn
+        ‘my first post’ into snake_case” is actionable in seconds; “add more options” is not. A
+        worked example tells me the output shape you need, which is the part worth getting right.
+      </p>
+      <p>
+        <strong>Writing about privacy?</strong> TextPulse never receives your text, so there is
+        nothing to request a copy of — but questions about the policy on the
+        <a href="/privacy" class="font-semibold underline underline-offset-2">privacy page</a>
+        are welcome any time.
+      </p>
+      <p>
+        I reply personally, usually within a couple of days. If you are writing from the tool itself,
+        remember your draft never left your device — attach the text to your email yourself if you
+        want me to look at a specific passage.
+      </p>
+      <p class="tp-muted">
+        One more address, for the record: <span class="whitespace-nowrap font-semibold">ayan.careers.123@gmail.com</span>
+        is the only contact address for TextPulse.
+      </p>
+    </div>
+  </article>
+
+  <script>
+    const btn = document.getElementById('copy-email-btn');
+    const status = document.getElementById('copy-email-status');
+    btn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('ayan.careers.123@gmail.com');
+        if (status) status.textContent = 'Copied — ayan.careers.123@gmail.com is on your clipboard.';
+        if (btn) btn.textContent = 'Copied ✓';
+      } catch {
+        if (status) status.textContent = 'Copy was blocked here. The address above is tappable to email.';
+      }
+    });
+  </script>
+</BaseLayout>

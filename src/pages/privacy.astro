@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Word counter', item: 'https://textpulse.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Privacy', item: 'https://textpulse.app/privacy' },
+  ],
+};
+---
+
+<BaseLayout
+  title="Privacy Policy — TextPulse"
+  description="TextPulse privacy policy: your text is analysed in your browser and never uploaded. No accounts, no ads, no analytics. Questions: ayan.careers.123@gmail.com."
+  path="/privacy"
+  extraJsonLd={[breadcrumbLd]}
+>
+  <article class="max-w-4xl mx-auto">
+    <p class="font-semibold text-sm tracking-wide" style="color: var(--accent);">PRIVACY POLICY</p>
+    <h1 class="font-display font-bold text-4xl sm:text-5xl leading-tight mt-2">Your text stays yours.</h1>
+    <p class="tp-muted mt-3">Last updated: 18 December 2026</p>
+
+    <div class="space-y-8 mt-8 text-base leading-relaxed">
+      <section>
+        <h2 class="font-display font-bold text-2xl">The short version</h2>
+        <p class="mt-2">
+          TextPulse analyses, converts and slugs your text entirely inside your browser tab. Your
+          writing is never sent to us or to any server, because there is no server in the loop to
+          send it to. We run no accounts, show no ads, and install no analytics or tracking scripts.
+          This page explains the details, including the one thing that is stored — a draft copy kept
+          on your own device so a closed tab does not eat your work.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">What runs where</h2>
+        <p class="mt-2">
+          Word counting, reading-time estimates, sentence-flow rendering, case conversion and slug
+          generation all execute as JavaScript on your device. When you load a TextPulse page, your
+          browser downloads the static page, its fonts and its small script bundle from our hosting —
+          that is the only data transfer involved in using the tools, and it flows in one direction:
+          from the host to you. Typing, pasting, converting and copying afterwards generate no
+          network requests at all.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">What is stored on your device</h2>
+        <p class="mt-2">
+          To protect you from an accidental tab close, each tool saves your current draft in your
+          browser’s local storage under keys beginning with <span class="font-mono">textpulse-</span>
+          (for example, the analyzer draft and your chosen reading speed). This storage is local to
+          this browser profile on this device. We cannot see it, read it or delete it for you.
+          Clearing the text inside a tool replaces the saved draft with an empty one, and clearing
+          this site’s storage in your browser settings removes it entirely. Nothing else is stored:
+          no cookies are set by TextPulse, and there is no account record because there are no
+          accounts.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">What we never collect</h2>
+        <p class="mt-2">
+          We do not collect your text, your clipboard contents (TextPulse reads the clipboard only
+          when you press the Paste button, and the result goes straight into the text box), your
+          files, your location, or identifying information about you. There is no advertising network
+          on these pages, no analytics beacon, no fingerprinting script and no third-party embed —
+          which means there is also nobody else for your writing to leak to, because it never leaves
+          the tab in the first place.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">Downloads and copies you start</h2>
+        <p class="mt-2">
+          The Download .txt button turns your text into a file inside your browser and hands it to
+          your device; the temporary object URL is revoked immediately after. Copy buttons place
+          text on your clipboard only when you press them. Both actions are yours, on your device,
+          and no copy passes through us at any point.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">Hosting logs</h2>
+        <p class="mt-2">
+          Like any website, TextPulse is served by a static host. Hosting infrastructure ordinarily
+          keeps short-lived technical logs (such as IP addresses and requested paths) to deliver
+          pages and prevent abuse. We do not use those logs to identify readers or join them with
+          tool activity — tool activity never reaches a server — and we do not sell or share log
+          data. If you email us, your message and address are used only to reply to you.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">Children and changes</h2>
+        <p class="mt-2">
+          TextPulse is a general-purpose writing utility and does not knowingly collect personal
+          information from anyone, including children. If this policy changes — for example because
+          a tool gains a genuinely useful feature that needs storage — the updated text will be
+          posted here with a new date before it takes effect, and the local-first promise above will
+          remain the starting point for any change.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display font-bold text-2xl">Questions</h2>
+        <p class="mt-2">
+          Privacy questions go to <span class="whitespace-nowrap font-semibold">ayan.careers.123@gmail.com</span>,
+          answered personally by Ayan, Founder &amp; Developer. The
+          <a href="/contact" class="font-semibold underline underline-offset-2">contact page</a>
+          has a one-tap copy button for that address.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
